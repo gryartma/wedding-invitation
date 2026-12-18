@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -122,29 +123,42 @@
     </section>
 
 
-    <!-- 5. WEDDING GALLERY -->
+    <!-- 5. PREWEDDING PHOTO SLIDER -->
     <section class="gallery" id="gallery">
 
-        <p class="gallery-label">OUR MEMORIES</p>
+        <p class="gallery-label">OUR MOMENTS</p>
 
-        <h2>Wedding Gallery</h2>
+        <h2>Our Moments</h2>
 
         <p class="gallery-description">
             A collection of moments we cherish forever.
         </p>
 
-        <div class="gallery-grid">
+        <div class="gallery-slider">
 
-            <div class="gallery-item">
-                <img src="https://placehold.co/600x800?text=Photo+1" alt="Wedding Photo 1">
-            </div>
+            <div class="gallery-track">
 
-            <div class="gallery-item">
-                <img src="https://placehold.co/600x800?text=Photo+2" alt="Wedding Photo 2">
-            </div>
+                <div class="gallery-item">
+                    <img
+                        src="https://placehold.co/600x800?text=Photo+1"
+                        alt="Prewedding Photo 1"
+                    >
+                </div>
 
-            <div class="gallery-item">
-                <img src="https://placehold.co/600x800?text=Photo+3" alt="Wedding Photo 3">
+                <div class="gallery-item">
+                    <img
+                        src="https://placehold.co/600x800?text=Photo+2"
+                        alt="Prewedding Photo 2"
+                    >
+                </div>
+
+                <div class="gallery-item">
+                    <img
+                        src="https://placehold.co/600x800?text=Photo+3"
+                        alt="Prewedding Photo 3"
+                    >
+                </div>
+
             </div>
 
         </div>
@@ -224,7 +238,6 @@
         <h2>Wedding Location</h2>
 
         <div class="maps-container">
-            <!-- Google Maps akan ditambahkan nanti -->
             <p>Google Maps Embed</p>
         </div>
 
@@ -339,117 +352,27 @@
     </section>
 
 
-    
-<!-- 12. WEDDING CAMERA -->
-<section class="camera" id="camera">
+        <!-- 12. WEDDING CAMERA INTRODUCTION -->
+    <section class="camera" id="camera">
 
-    <p class="camera-label">CAPTURE THE MOMENT</p>
+        <p class="camera-label">CAPTURE THE MOMENT</p>
 
-    <h2>Wedding Camera</h2>
+        <h2>Wedding Camera</h2>
 
-    <p class="camera-description">
-        Capture and share your beautiful moments
-        from our special day.
-    </p>
+        <p class="camera-description">
+            Capture beautiful moments and create memories
+            from our special day. Take a photo and share
+            your happiness with us.
+        </p>
 
-    <!-- CAMERA PREVIEW -->
-    <div class="camera-container">
-
-        <video
-            id="camera-preview"
-            autoplay
-            playsinline
-        ></video>
-
-        <canvas id="camera-canvas" hidden></canvas>
-
-        <img
-            id="photo-preview"
-            alt="Captured photo preview"
-            hidden
-        >
-
-    </div>
-
-
-    <!-- CAMERA FILTERS -->
-    <div class="camera-filters">
-
-    <button type="button" data-filter="original">
-        Original
-    </button>
-
-    <button type="button" data-filter="digi-vintage">
-        Digi Vintage
-    </button>
-
-    <button type="button" data-filter="digi-flash">
-        Digi Flash
-    </button>
-
-    </div>
-
-
-    <!-- CAMERA CONTROLS -->
-<div class="camera-controls">
-
-    <button type="button" id="start-camera">
-        Open Camera
-    </button>
-
-    <button type="button" id="take-photo">
-        Take Photo
-    </button>
-
-    <button type="button" id="switch-camera">
-        Switch Camera
-    </button>
-
-</div>
-
-<!-- CAMERA FLASH CONTROL -->
-<div class="camera-flash" id="camera-flash" hidden>
-
-    <button type="button" id="flash-toggle">
-        Flash OFF
-    </button>
-
-</div>
-
-    <!-- SELECTED PHOTOS -->
-    <div class="camera-gallery">
-
-        <h3>Your Photos</h3>
-
-        <div id="captured-photos"></div>
-
-    </div>
-
-    <button type="button" id="upload-photos">
-        Upload Selected Photos
-    </button>
-
-    <p id="camera-status"></p>
-
-</section>
-
-
-
-    <!-- 13. WEDDING MEMORIES -->
-    <section class="memories" id="memories">
-
-        <p class="memories-label">SHARED MOMENTS</p>
-
-        <h2>Wedding Memories</h2>
-
-        <div class="memories-grid">
-            <!-- Foto dari tamu akan ditampilkan di sini -->
-        </div>
+        <a href="camera.html" class="camera-button">
+            Open Wedding Camera
+        </a>
 
     </section>
 
 
-    <!-- 14. BACKGROUND MUSIC -->
+    <!-- 13. BACKGROUND MUSIC -->
     <audio id="background-music" loop>
         <source src="music.mp3" type="audio/mpeg">
     </audio>
@@ -463,7 +386,7 @@
     </button>
 
 
-    <!-- 15. CLOSING -->
+    <!-- 14. CLOSING -->
     <section class="closing" id="closing">
 
         <p class="closing-label">THANK YOU</p>
