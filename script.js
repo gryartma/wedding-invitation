@@ -366,171 +366,238 @@ const cameraFilters = {
 // DIGI VINTAGE & DIGI FLASH ENGINE
 // =================================
 
+
 function applyDigiEffect(canvas, filterName) {
 
     if (filterName === "original") return;
 
     const ctx = canvas.getContext("2d");
-
     const width = canvas.width;
     const height = canvas.height;
 
-
-// Menyimpan gambar asli untuk efek Bloom
-const originalCanvas = document.createElement("canvas");
-originalCanvas.width = width;
-originalCanvas.height = height;
-
-const originalContext = originalCanvas.getContext("2d");
-
-originalContext.drawImage(canvas, 0, 0);
-
-
-    const imageData = ctx.getImageData(
-        0, 0, width, height
-    );
-
+    const imageData = ctx.getImageData(0, 0, width, height);
     const pixels = imageData.data;
 
-    const presets = {
-        "digi-vintage": {
-            temperature: -10,
-            tint: -2,
-            contrast: 10,
-            saturation: -15,
-            highlights: -20,
-            shadows: -8,
-            greenHighlights: 5,
-            greenShadows: 7,
-            blueShadows: 3,
-            grain: 14,
-            vignette: 8,
-            bloom: 5
-        },
+    const clamp = (value) => Math.max(0, Math.min(255, value));
 
-        "digi-flash": {
-            temperature: -12,
-            tint: -3,
-            contrast: 18,
-            saturation: -10,
-            highlights: -12,
-            shadows: -15,
-            greenHighlights: 4,
-            greenShadows: 5,
-            blueShadows: 5,
-            grain: 18,
-            vignette: 12,
-            bloom: 0
+    // =================================
+    // DIGI VINTAGE
+    // =================================
+
+    if (filterName === "digi-vintage") {
+
+        const centerX = width / 2;
+        const centerY = height / 2;
+        const maxDistance = Math.sqrt(
+            centerX * centerX + centerY * centerY
+        );
+
+        for (let i = 0; i < pixels.length; i += 4) {
+
+            let r = pixels[i];
+            let g = pixels[i + 1];
+            let b = pixels[i + 2];
+
+            const originalR = r;
+            const originalG = g;
+            const originalB = b;
+
+            const originalBrightness =
+                (r + g + b) / 3;
+
+            // Skin tone protection
+            const isSkin =
+                originalR > originalG &&
+                originalG > originalB &&
+                originalR - originalG > 12 &&
+                originalR - originalB > 20 &&
+                originalBrightness > 55 &&
+                originalBrightness < 235;
+
+            // Exposure +0.25
+            const exposure = Math.pow(2, 0.25);
+
+            r *= exposure;
+            g *= exposure;
+            b *= exposure;
+
+            // Contrast -18
+            const contrast = 0.82;
+
+            r = (r - 128) * contrast + 128;
+            g = (g - 128) * contrast + 128;
+            b = (b - 128) * contrast + 128;
+
+            // Shadows +22
+            const brightness = (r + g + b) / 3;
+
+            const shadowMask =
+                Math.max(0, (145 - brightness) / 145);
+
+            r += 22 * shadowMask;
+            g += 22 * shadowMask;
+            b += 22 * shadowMask;
+
+            // Highlights -25
+            const highlightMask =
+                Math.max(0, (brightness - 155) / 100);
+
+            r -= 25 * highlightMask;
+            g -= 25 * highlightMask;
+            b -= 25 * highlightMask;
+
+            // Matte blacks +28
+            const blackMask =
+                Math.max(0, (65 - brightness) / 65);
+
+            r += 28 * blackMask;
+            g += 28 * blackMask;
+            b += 28 * blackMask;
+
+            // Warm temperature +8
+            r += 5;
+            g += 1;
+            b -= 4;
+
+            // Tint -4
+            g -= 1.5;
+
+            // Color grading: teal / olive shadows
+            if (!isSkin) {
+
+                const tealAmount =
+                    shadowMask * 0.14;
+
+                r -= 3 * tealAmount;
+                g += 5 * tealAmount;
+                b += 6 * tealAmount;
+
+            }
+
+            // Subtle midtone color grading
+            if (!isSkin) {
+
+                const midtoneMask =
+                    Math.max(
+                        0,
+                        1 - Math.abs(brightness - 125) / 100
+                    );
+
+                const midtoneAmount =
+                    midtoneMask * 0.05;
+
+                r -= 1 * midtoneAmount;
+                g += 2 * midtoneAmount;
+                b += 2 * midtoneAmount;
+
+            }
+
+            // Reduce excessive green saturation
+            if (g > r * 0.85 && g > b * 1.05) {
+
+                g -= isSkin ? 0 : 2;
+
+            }
+
+            // Saturation -12
+            const gray =
+                0.299 * r +
+                0.587 * g +
+                0.114 * b;
+
+            const saturation = 0.88;
+
+            r = gray + (r - gray) * saturation;
+            g = gray + (g - gray) * saturation;
+            b = gray + (b - gray) * saturation;
+
+            // Slightly preserve warm skin color
+            if (isSkin) {
+                r += 1.5;
+                g += 0.5;
+            }
+
+            // Soft vignette -18
+            const pixelIndex = i / 4;
+            const x = pixelIndex % width;
+            const y = Math.floor(pixelIndex / width);
+
+            const dx = (x - centerX) / centerX;
+            const dy = (y - centerY) / centerY;
+
+            const distance =
+                Math.sqrt(dx * dx + dy * dy) / Math.SQRT2;
+
+            const vignetteMask =
+                Math.max(0, (distance - 0.35) / 0.65);
+
+            const vignette =
+                vignetteMask * vignetteMask * 0.12;
+
+            r *= (1 - vignette);
+            g *= (1 - vignette);
+            b *= (1 - vignette);
+
+            // Fine film grain - reduced
+            const grain =
+                (Math.random() - 0.5) * 5;
+
+            r += grain;
+            g += grain;
+            b += grain;
+
+            pixels[i] = clamp(r);
+            pixels[i + 1] = clamp(g);
+            pixels[i + 2] = clamp(b);
+
         }
-    };
 
-    const p = presets[filterName];
+        ctx.putImageData(imageData, 0, 0);
 
-    if (!p) return;
-
-    const centerX = width / 2;
-    const centerY = height / 2;
-    const maxDistance = Math.sqrt(
-        centerX * centerX + centerY * centerY
-    );
-
-    for (let i = 0; i < pixels.length; i += 4) {
-
-        let r = pixels[i];
-        let g = pixels[i + 1];
-        let b = pixels[i + 2];
-
-        // Temperature
-        r += p.temperature * 0.45;
-        b -= p.temperature * 0.45;
-
-        // Tint
-        g += p.tint * 0.5;
-
-        // Saturation
-        const gray = 0.299 * r + 0.587 * g + 0.114 * b;
-        const saturation = 1 + p.saturation / 100;
-
-        r = gray + (r - gray) * saturation;
-        g = gray + (g - gray) * saturation;
-        b = gray + (b - gray) * saturation;
-
-        // Contrast
-        const contrast = (p.contrast + 100) / 100;
-
-        r = (r - 128) * contrast + 128;
-        g = (g - 128) * contrast + 128;
-        b = (b - 128) * contrast + 128;
-
-        // Green highlights and shadows
-        const brightness = (r + g + b) / 3;
-
-        if (brightness > 128) {
-            g += p.greenHighlights * 1.5;
-        } else {
-            g += p.greenShadows * 1.5;
-            b += p.blueShadows;
-        }
-
-        // Highlights and shadows
-        if (brightness > 128) {
-            const amount = (brightness - 128) / 127;
-            r += p.highlights * amount * 0.4;
-            g += p.highlights * amount * 0.4;
-            b += p.highlights * amount * 0.4;
-        } else {
-            const amount = (128 - brightness) / 128;
-            r += p.shadows * amount * 0.3;
-            g += p.shadows * amount * 0.3;
-            b += p.shadows * amount * 0.3;
-        }
-
-        // Vignette
-        const x = (i / 4) % width;
-        const y = Math.floor((i / 4) / width);
-
-        const dx = (x - centerX) / centerX;
-        const dy = (y - centerY) / centerY;
-
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        const vignetteStrength =
-            Math.max(0, distance - 0.3) * p.vignette * 0.8;
-
-        r -= vignetteStrength;
-        g -= vignetteStrength;
-        b -= vignetteStrength;
-
-        // Grain
-        const noise =
-            (Math.random() - 0.5) * p.grain * 2;
-
-        r += noise;
-        g += noise;
-        b += noise;
-
-        // Simpan hasil warna
-        pixels[i] = Math.max(0, Math.min(255, r));
-        pixels[i + 1] = Math.max(0, Math.min(255, g));
-        pixels[i + 2] = Math.max(0, Math.min(255, b));
+        return;
     }
 
-    ctx.putImageData(imageData, 0, 0);
+    // =================================
+    // DIGI FLASH - KEEP EXISTING STYLE
+    // =================================
 
-// BLOOM EFFECT
-if (p.bloom > 0) {
+    if (filterName === "digi-flash") {
 
-    ctx.save();
+        for (let i = 0; i < pixels.length; i += 4) {
 
-    ctx.globalAlpha = p.bloom / 100;
-    ctx.filter = "blur(12px) brightness(1.5)";
-    ctx.drawImage(originalCanvas, 0, 0);
+            let r = pixels[i];
+            let g = pixels[i + 1];
+            let b = pixels[i + 2];
 
-    ctx.restore();
+            r -= 5;
+            b += 5;
+
+            const gray =
+                0.299 * r + 0.587 * g + 0.114 * b;
+
+            const saturation = 0.90;
+
+            r = gray + (r - gray) * saturation;
+            g = gray + (g - gray) * saturation;
+            b = gray + (b - gray) * saturation;
+
+            const contrast = 1.18;
+
+            r = (r - 128) * contrast + 128;
+            g = (g - 128) * contrast + 128;
+            b = (b - 128) * contrast + 128;
+
+            pixels[i] = clamp(r);
+            pixels[i + 1] = clamp(g);
+            pixels[i + 2] = clamp(b);
+
+        }
+
+        ctx.putImageData(imageData, 0, 0);
+    }
 
 }
 
-}
 
 // Mengambil semua tombol filter
 const filterButtons = document.querySelectorAll(
