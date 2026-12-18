@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#354024">
+
+    <title>Wedding Camera</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CAMERA CSS -->
+    <link rel="stylesheet" href="camera.css">
+</head>
+
+<body>
+
+    <main class="camera-page">
+
+        <!-- HEADER -->
+        <header class="camera-header">
+
+            <a href="index.html" class="back-button">
+                <span aria-hidden="true">←</span>
+                Back to Invitation
+            </a>
+
+            <p class="camera-brand">OUR SPECIAL DAY</p>
+
+        </header>
+
+
+        <!-- CAMERA INTRO -->
+        <section class="camera-intro">
+
+            <p class="camera-label">CAPTURE THE MOMENT</p>
+
+            <h1>Wedding Camera</h1>
+
+            <p>
+                Take a little memory of our special day.
+                Capture, preview, and save your favorite moments.
+            </p>
+
+        </section>
+
+
+        <!-- CAMERA AREA -->
+        <section class="camera-workspace">
+
+            <!-- CAMERA VIEWFINDER -->
+            <div class="camera-viewfinder">
+
+                <video
+                    id="camera-preview"
+                    autoplay
+                    playsinline
+                    muted
+                ></video>
+
+                <canvas
+                    id="camera-canvas"
+                    hidden
+                ></canvas>
+
+                <div class="viewfinder-overlay">
+
+                    <span class="viewfinder-corner top-left"></span>
+                    <span class="viewfinder-corner top-right"></span>
+                    <span class="viewfinder-corner bottom-left"></span>
+                    <span class="viewfinder-corner bottom-right"></span>
+
+                    <p id="camera-view-status">
+                        CAMERA OFF
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CAMERA FILTERS -->
+            <div class="camera-filter-section">
+
+                <p class="control-label">PHOTO FILTER</p>
+
+                <div class="camera-filters">
+
+                    <button
+                        type="button"
+                        class="filter-button active"
+                        data-filter="original"
+                    >
+                        Original
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="digi-vintage"
+                    >
+                        Vintage
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filter-button"
+                        data-filter="digi-flash"
+                    >
+                        Flash
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FLASH CONTROL -->
+            <div id="camera-flash" class="camera-flash" hidden>
+
+                <button
+                    type="button"
+                    id="flash-toggle"
+                >
+                    Flash OFF
+                </button>
+
+            </div>
+
+
+            <!-- CAMERA CONTROLS -->
+            <div class="camera-controls">
+
+                <button
+                    type="button"
+                    id="switch-camera"
+                    class="camera-icon-button"
+                    aria-label="Switch camera"
+                    title="Switch camera"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 7v5h-5"></path>
+                        <path d="M4 17v-5h5"></path>
+                        <path d="M5.6 9a7 7 0 0 1 11.8-2L20 12"></path>
+                        <path d="M18.4 15a7 7 0 0 1-11.8 2L4 12"></path>
+                    </svg>
+                </button>
+
+
+                <button
+                    type="button"
+                    id="start-camera"
+                    class="camera-active-button"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+
+                    <span>Open Camera</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    id="take-photo"
+                    class="shutter-button"
+                    aria-label="Take photo"
+                    title="Take photo"
+                >
+                    <span></span>
+                </button>
+
+            </div>
+
+
+            <!-- CAMERA STATUS -->
+            <p
+                id="camera-status"
+                class="camera-status"
+                aria-live="polite"
+            >
+                Open your camera to get started.
+            </p>
+
+        </section>
+
+
+        <!-- PHOTO COLLECTION -->
+        <section class="photo-section">
+
+            <div class="photo-section-header">
+
+                <div>
+                    <p class="camera-label">YOUR COLLECTION</p>
+                    <h2>Your Photos</h2>
+                </div>
+
+                <span id="photo-count">0 Photos</span>
+
+            </div>
+
+
+            <!-- HORIZONTAL PHOTO SLIDER -->
+            <div
+                id="captured-photos"
+                class="captured-photos"
+            >
+
+                <p id="empty-photos">
+                    Your captured photos will appear here.
+                </p>
+
+            </div>
+
+
+            <p class="photo-hint">
+                Tap a photo to preview it in full screen.
+                Select the photos you want to upload.
+            </p>
+
+
+            <!-- UPLOAD BUTTON -->
+            <button
+                type="button"
+                id="upload-photos"
+                class="upload-button"
+                disabled
+            >
+                Upload Selected Photos
+            </button>
+
+            <p id="upload-status" class="upload-status"></p>
+
+        </section>
+
+
+        <!-- FULL SCREEN PHOTO PREVIEW -->
+        <div
+            id="photo-modal"
+            class="photo-modal"
+            aria-hidden="true"
+            hidden
+        >
+
+            <button
+                type="button"
+                id="close-photo-preview"
+                class="modal-close"
+                aria-label="Close photo preview"
+            >
+                ×
+            </button>
+
+            <div class="modal-photo-container">
+
+                <img
+                    id="full-photo-preview"
+                    src=""
+                    alt="Full screen captured photo"
+                >
+
+            </div>
+
+            <div class="modal-controls">
+
+                <button
+                    type="button"
+                    id="modal-select-photo"
+                >
+                    Select Photo
+                </button>
+
+                <button
+                    type="button"
+                    id="modal-delete-photo"
+                >
+                    Delete Photo
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="camera-footer">
+
+            <p>Made with love for our special day.</p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- CAMERA JAVASCRIPT -->
+    <script src="camera.js"></script>
+
+</body>
+</html>
