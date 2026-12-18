@@ -4,17 +4,22 @@
 ========================================= */
 
 :root {
-    --background: #e5d7c4;
-    --background-light: #cfbb99;
+    --background: #F8F2E9;
+    --background-light: #E8C6C5;
 
-    --brown: #354024;
-    --brown-light: #889063;
+    --brown: #722F43;
+    --brown-light: #B58A96;
 
-    --text: #4c3d19;
-    --gold: #889063;
-    --border: #cfbb99;
+    --text: #563640;
+    --gold: #D8BD98;
+    --border: #D8BD98;
 
-    --white: #f7f2e9;
+    --white: #F8F2E9;
+    --ivory: #F8F2E9;
+    --burgundy: #722F43;
+    --mauve: #B58A96;
+    --blush: #E8C6C5;
+    --champagne: #D8BD98;
 }
 
 * {
@@ -95,87 +100,110 @@ h1, h2, h3 {
     z-index: -1;
 
     background: linear-gradient(
-        rgba(28, 35, 20, 0.58),
-        rgba(28, 35, 20, 0.72)
+        rgba(65, 22, 39, 0.62),
+        rgba(65, 22, 39, 0.78)
     );
 }
 
 .greeting-content {
     width: 100%;
-    max-width: 550px;
+    max-width: 600px;
 
-    padding: clamp(30px, 6vw, 55px) 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
-    border: 1px solid rgba(247, 242, 233, 0.55);
-    outline: 1px solid rgba(247, 242, 233, 0.3);
-    outline-offset: -9px;
+    padding: clamp(35px, 7vh, 65px) 20px;
+
+    border: none;
+    outline: none;
 }
 
 .greeting-label {
-    font-size: 11px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
+    font-size: 13px;
     letter-spacing: 5px;
-    color: var(--background);
-    margin-bottom: 25px;
+    color: var(--champagne);
+
+    margin-bottom: 24px;
 }
 
 .greeting h1 {
-    font-size: clamp(42px, 9vw, 70px);
+    font-family: 'Brittany Signature', 'Allura', cursive;
+    font-size: clamp(65px, 11vw, 95px);
+    font-weight: 400;
     color: var(--white);
-    letter-spacing: 2px;
-    margin-bottom: 22px;
+    letter-spacing: 0;
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    margin-bottom: clamp(55px, 10vh, 85px);
 }
 
 .greeting-line {
-    width: 55px;
-    height: 1px;
-    margin: 0 auto 28px;
-    background-color: var(--background-light);
+    display: none;
 }
 
 .greeting-recipient {
-    font-size: 12px;
-    letter-spacing: 1px;
-    color: var(--background);
-    margin-bottom: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    color: var(--champagne);
+
+    margin-bottom: 13px;
 }
 
 .greeting h2 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: clamp(15px, 3vw, 19px);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(19px, 3vw, 23px);
     font-weight: 500;
+    letter-spacing: 0.5px;
     color: var(--white);
-    margin-bottom: 22px;
+
+    margin-bottom: 24px;
 }
 
 .greeting-description {
-    max-width: 380px;
-    margin: auto;
-    font-size: 12px;
-    line-height: 2;
-    color: var(--background);
+    max-width: 390px;
+    margin: 0 auto;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--white);
 }
 
 .greeting-button {
     display: inline-block;
-    margin-top: 35px;
+    margin-top: 38px;
     padding: 14px 35px;
 
-    border: 1px solid var(--white);
+    background-color: var(--burgundy);
+    border: 1px solid var(--champagne);
     border-radius: 30px;
 
     color: var(--white);
-    background: transparent;
 
     text-decoration: none;
-    font-size: 11px;
-    letter-spacing: 2px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
 
     transition: 0.3s ease;
 }
 
 .greeting-button:hover {
-    background-color: var(--white);
-    color: var(--brown);
+    background-color: var(--mauve);
+    border-color: var(--mauve);
+    color: var(--white);
 }
 
 
@@ -184,6 +212,9 @@ h1, h2, h3 {
 ========================================= */
 
 .opening {
+    position: relative;
+    isolation: isolate;
+
     background-color: var(--background);
 
     display: flex;
@@ -198,58 +229,126 @@ h1, h2, h3 {
     outline-offset: -18px;
 }
 
+/* ORNAMEN */
+
 .opening-ornament {
     position: absolute;
 
     width: 500px;
-    max-width: 45vw;
+    max-width: none;
     height: auto;
 
-    opacity: 0.85;
+    opacity: 0.30;
     pointer-events: none;
     z-index: 0;
 }
 
 .opening-ornament-left {
-    left: 10px;
-    bottom: 10px;
+    left: 18px;
+    bottom: 18px;
 }
 
 .opening-ornament-right {
-    right: 10px;
-    top: 10px;
+    right: 18px;
+    top: 18px;
 }
 
-.opening-label {
-    font-size: 12px;
-    letter-spacing: 5px;
-    margin-bottom: 25px;
+/* OPENING CONTENT */
+
+.opening-content {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 720px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 30px;
+}
+
+/* AYAT AL-QURAN */
+
+.opening-verse {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.opening-arabic {
+    font-family: 'Amiri', serif;
+    font-size: clamp(25px, 4vw, 36px);
+    line-height: 2;
+    color: var(--brown);
+
+    margin-bottom: 18px;
+    direction: rtl;
+}
+
+.opening-translation {
+    max-width: 550px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 2;
+    color: var(--text);
+}
+
+.opening-reference {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+
+    font-size: 10px;
+    letter-spacing: 1px;
     color: var(--brown-light);
-}
 
-.opening h1 {
-    font-size: clamp(34px, 8vw, 65px);
-    letter-spacing: 2px;
-}
-
-.opening-line {
-    width: 60px;
-    height: 1px;
-    background-color: var(--brown-light);
-    margin-top: 20px;
-}
-
-.opening-date {
-    font-size: 14px;
-    letter-spacing: 4px;
-    margin-top: 25px;
-}
-
-.opening-description {
-    max-width: 430px;
-    font-size: 13px;
     margin-top: 15px;
-    line-height: 1.8;
+}
+
+/* GARIS PEMISAH */
+
+.opening-divider {
+    width: 65px;
+    height: 1px;
+
+    background-color: var(--champagne);
+    opacity: 0.9;
+}
+
+/* KUTIPAN */
+
+.opening-quote {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.opening-quote-text {
+    max-width: 520px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(21px, 3.5vw, 29px);
+    line-height: 1.65;
+
+    color: var(--brown);
+}
+
+.opening-author {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--brown-light);
+
+    margin-top: 18px;
 }
 
 
@@ -258,7 +357,7 @@ h1, h2, h3 {
 ========================================= */
 
 .invitation {
-    background-color: var(--white);
+    background-color: var(--background);
 
     display: flex;
     flex-direction: column;
@@ -267,21 +366,57 @@ h1, h2, h3 {
 }
 
 .invitation-label {
-    font-size: 11px;
-    letter-spacing: 4px;
-    margin-bottom: 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+
     color: var(--brown-light);
 }
 
+.invitation-bismillah {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(20px, 4vw, 26px);
+    color: var(--brown);
+
+    margin-bottom: 15px;
+}
+
 .invitation h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
     font-size: clamp(34px, 6vw, 48px);
     margin-bottom: 20px;
 }
 
 .invitation p:not(.invitation-label) {
     max-width: 450px;
-    font-size: 13px;
-    line-height: 2;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.9;
+
+    color: var(--text);
+}
+
+.invitation-description {
+    max-width: 480px;
+    margin-top: 12px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.9;
+
+    color: var(--text);
+
+    text-align: justify;
+    text-align-last: center;
 }
 
 
@@ -299,67 +434,126 @@ h1, h2, h3 {
 }
 
 .couple-label {
-    font-size: 11px;
-    letter-spacing: 4px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
+    font-size: 13px;
+    letter-spacing: 3px;
     margin-bottom: 20px;
+
     color: var(--brown);
 }
 
 .couple h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
     font-size: clamp(30px, 6vw, 46px);
     margin-bottom: 18px;
 }
 
 .couple-introduction {
     max-width: 480px;
-    font-size: 12px;
-    line-height: 1.9;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.8;
+
     margin-bottom: 35px;
+
+    text-align: justify;
+    text-align-last: center;
 }
 
 .couple-content {
     display: flex;
     justify-content: center;
     align-items: center;
+
     gap: 55px;
     width: 100%;
 }
 
 .couple-person {
-    max-width: 280px;
+    max-width: 360px;
     width: 100%;
 }
 
 .couple-photo {
+    position: relative;
+
     width: 210px;
     height: 255px;
+
     margin: 0 auto 22px;
 
     overflow: hidden;
+
     border: none;
     outline: none;
+    border-radius: 0;
 
-    border-radius: 48% 48% 18% 18%;
     background-color: transparent;
+
+    clip-path: polygon(
+        2% 1%,
+        98% 0%,
+        99% 4%,
+        98% 12%,
+        100% 20%,
+        98% 30%,
+        99% 42%,
+        97% 52%,
+        100% 64%,
+        98% 76%,
+        99% 88%,
+        97% 99%,
+        88% 98%,
+        76% 100%,
+        65% 98%,
+        52% 100%,
+        39% 98%,
+        25% 100%,
+        12% 98%,
+        1% 100%,
+        2% 88%,
+        0% 76%,
+        2% 64%,
+        0% 52%,
+        2% 40%,
+        0% 28%,
+        2% 16%
+    );
 }
 
 .couple-photo img {
     width: 100%;
     height: 100%;
+
     object-fit: cover;
     display: block;
 
     border: none;
-    border-radius: inherit;
+    border-radius: 0;
 }
 
 .couple-person h3 {
-    font-size: clamp(22px, 4vw, 30px);
+    font-family: 'Brittany Signature', 'Allura', cursive;
+    font-weight: 400;
+
+    font-size: clamp(16px, 4.5vw, 30px);
+    line-height: 1.4;
+
+    white-space: nowrap;
+
     margin-bottom: 10px;
 }
 
 .couple-person p {
-    font-size: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+
+    font-size: 10px;
     line-height: 1.8;
 }
 
@@ -386,14 +580,21 @@ h1, h2, h3 {
 }
 
 .journey-label {
-    font-size: 11px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+
+    font-size: 13px;
     letter-spacing: 4px;
+
     margin-bottom: 20px;
     color: var(--brown-light);
 }
 
 .journey h2 {
-    font-size: clamp(32px, 6vw, 48px);
+    font-family: 'Brittany Signature', 'Allura', cursive;
+    font-weight: 400;
+
+    font-size: clamp(38px, 7vw, 58px);
     margin-bottom: 35px;
 }
 
@@ -436,6 +637,7 @@ h1, h2, h3 {
 
     border: none;
     outline: none;
+
     background-color: var(--background);
 }
 
@@ -446,15 +648,54 @@ h1, h2, h3 {
 }
 
 .journey-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
     font-size: clamp(28px, 5vw, 38px);
     margin-bottom: 20px;
 }
 
 .journey-item p {
     max-width: 430px;
+    width: 100%;
     margin: 0 auto;
-    font-size: 13px;
-    line-height: 2.1;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.9;
+
+    color: var(--text);
+
+    text-align: justify;
+    text-align-last: left;
+}
+
+.journey-quote {
+    max-width: 500px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+
+    font-size: clamp(19px, 3vw, 24px);
+    line-height: 1.7;
+
+    color: var(--brown);
+
+    margin-bottom: 18px;
+
+    text-align: center;
+}
+
+.journey-hint {
+    margin-top: 25px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+
+    font-size: 9px;
+    letter-spacing: 1.5px;
+
+    color: var(--brown-light);
 }
 
 
@@ -481,22 +722,32 @@ h1, h2, h3 {
 }
 
 .countdown-label {
-    font-size: 11px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
+    font-size: 13px;
     letter-spacing: 4px;
-    color: var(--background) !important;
+
+    color: var(--champagne) !important;
     margin-bottom: 25px;
 }
 
 .countdown h2 {
     max-width: 600px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
     font-size: clamp(32px, 6vw, 45px);
     color: var(--white);
+
     margin-bottom: 45px;
 }
 
 .countdown-container {
     display: flex;
     justify-content: center;
+
     gap: clamp(15px, 4vw, 55px);
     flex-wrap: wrap;
 }
@@ -508,9 +759,13 @@ h1, h2, h3 {
 }
 
 .countdown-item p {
-    font-size: 11px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+
+    font-size: 10px;
     letter-spacing: 2px;
-    color: var(--background);
+
+    color: var(--champagne);
 }
 
 
@@ -530,12 +785,19 @@ h1, h2, h3 {
 }
 
 .event-label {
-    font-size: 11px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
+    font-size: 13px;
     letter-spacing: 4px;
+
     color: var(--brown-light);
 }
 
 .event h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
     font-size: clamp(34px, 6vw, 48px);
 }
 
@@ -563,12 +825,15 @@ h1, h2, h3 {
 }
 
 .event-item h3 {
+    font-family: 'Cormorant Garamond', serif;
     font-size: 28px;
     margin-bottom: 15px;
 }
 
 .event-item p {
-    font-size: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.8;
 }
 
 .event-maps {
@@ -577,14 +842,20 @@ h1, h2, h3 {
 }
 
 .event-maps .maps-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+
     font-size: 10px;
     letter-spacing: 3px;
+
     margin-bottom: 10px;
     color: var(--brown-light);
 }
 
 .event-maps h3 {
+    font-family: 'Cormorant Garamond', serif;
     font-size: 28px;
+
     margin-bottom: 15px;
 }
 
@@ -616,8 +887,8 @@ h1, h2, h3 {
 }
 
 .maps-button:hover {
-    background-color: var(--brown-light);
-    border-color: var(--brown-light);
+    background-color: var(--mauve);
+    border-color: var(--mauve);
     transform: translateY(-2px);
 }
 
@@ -638,22 +909,35 @@ h1, h2, h3 {
 }
 
 .gallery-label {
-    font-size: 11px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
+    font-size: 13px;
     letter-spacing: 4px;
+
     margin-bottom: 20px;
     color: var(--brown);
 }
 
 .gallery h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
     font-size: clamp(34px, 6vw, 48px);
     margin-bottom: 15px;
 }
 
 .gallery-description {
     max-width: 450px;
-    font-size: 13px;
-    line-height: 2;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.8;
+
     margin-bottom: 35px;
+
+    text-align: justify;
+    text-align-last: center;
 }
 
 .gallery-slider {
@@ -733,22 +1017,35 @@ h1, h2, h3 {
 }
 
 .rsvp-label {
-    font-size: 11px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
+    font-size: 13px;
     letter-spacing: 4px;
+
     margin-bottom: 25px;
     color: var(--brown-light);
 }
 
 .rsvp h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
     font-size: clamp(34px, 6vw, 48px);
     margin-bottom: 15px;
 }
 
 .rsvp > p:not(.rsvp-label) {
     max-width: 450px;
-    font-size: 13px;
-    line-height: 2;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.8;
+
     margin-bottom: 35px;
+
+    text-align: justify;
+    text-align-last: center;
 }
 
 #rsvp-form,
@@ -777,6 +1074,12 @@ select {
     outline: none;
 }
 
+input::placeholder,
+textarea::placeholder {
+    color: var(--brown-light);
+    opacity: 0.85;
+}
+
 textarea {
     min-height: 120px;
     resize: vertical;
@@ -785,7 +1088,7 @@ textarea {
 input:focus,
 textarea:focus,
 select:focus {
-    border-color: var(--brown-light);
+    border-color: var(--brown);
 }
 
 button {
@@ -806,8 +1109,8 @@ button {
 }
 
 button:hover {
-    background-color: var(--brown-light);
-    border-color: var(--brown-light);
+    background-color: var(--mauve);
+    border-color: var(--mauve);
 }
 
 
@@ -824,13 +1127,20 @@ button:hover {
 }
 
 .wishes-label {
-    font-size: 11px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
+    font-size: 13px;
     letter-spacing: 4px;
+
     margin-bottom: 25px;
     color: var(--brown);
 }
 
 .wishes h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
     font-size: clamp(34px, 6vw, 48px);
     margin-bottom: 35px;
 }
@@ -848,22 +1158,27 @@ button:hover {
 
     text-align: left;
 
-    background-color: rgba(247, 242, 233, 0.45);
-    border-left: 3px solid var(--brown-light);
+    background-color: rgba(248, 242, 233, 0.65);
+    border-left: 3px solid var(--mauve);
 }
 
 .wish-item h4 {
     font-family: 'Montserrat', sans-serif;
     font-size: 12px;
     font-weight: 500;
+
     color: var(--brown);
     margin-bottom: 8px;
 }
 
 .wish-item p {
-    font-size: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
     line-height: 1.8;
+
     overflow-wrap: anywhere;
+
+    text-align: left;
 }
 
 
@@ -872,7 +1187,7 @@ button:hover {
 ========================================= */
 
 .gift {
-    background-color: var(--white);
+    background-color: var(--background);
 
     display: flex;
     flex-direction: column;
@@ -881,22 +1196,35 @@ button:hover {
 }
 
 .gift-label {
-    font-size: 11px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
+    font-size: 13px;
     letter-spacing: 4px;
+
     margin-bottom: 25px;
     color: var(--brown-light);
 }
 
 .gift h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
     font-size: clamp(34px, 6vw, 48px);
     margin-bottom: 20px;
 }
 
 .gift > p:not(.gift-label) {
     max-width: 450px;
-    font-size: 13px;
-    line-height: 2;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.8;
+
     margin-bottom: 35px;
+
+    text-align: justify;
+    text-align-last: center;
 }
 
 .gift-content {
@@ -909,11 +1237,13 @@ button:hover {
 }
 
 .gift-content h3 {
+    font-family: 'Cormorant Garamond', serif;
     font-size: 27px;
     margin-bottom: 20px;
 }
 
 .gift-content p {
+    font-family: 'Montserrat', sans-serif;
     font-size: 12px;
     line-height: 2;
 }
@@ -933,22 +1263,34 @@ button:hover {
 }
 
 .camera-label {
-    font-size: 11px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
+    font-size: 13px;
     letter-spacing: 4px;
+
     margin-bottom: 25px;
     color: var(--brown);
 }
 
 .camera h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
     font-size: clamp(34px, 6vw, 48px);
     margin-bottom: 20px;
 }
 
 .camera-description {
-    font-size: 13px;
-    line-height: 2;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.8;
+
     margin: 15px auto 35px;
     max-width: 400px;
+
+    text-align: justify;
+    text-align-last: center;
 }
 
 .camera-button {
@@ -966,6 +1308,7 @@ button:hover {
     border-radius: 30px;
 
     text-decoration: none;
+
     font-family: 'Montserrat', sans-serif;
     font-size: 11px;
     font-weight: 500;
@@ -975,8 +1318,8 @@ button:hover {
 }
 
 .camera-button:hover {
-    background-color: var(--brown-light);
-    border-color: var(--brown-light);
+    background-color: var(--mauve);
+    border-color: var(--mauve);
     transform: translateY(-2px);
 }
 
@@ -1017,27 +1360,46 @@ button:hover {
 }
 
 .closing-label {
-    font-size: 11px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
+    font-size: 13px;
     letter-spacing: 4px;
-    color: var(--background) !important;
+
+    color: var(--champagne) !important;
     margin-bottom: 25px;
 }
 
 .closing h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+
     font-size: clamp(38px, 7vw, 55px);
     color: var(--white);
+
     margin-bottom: 20px;
 }
 
 .closing p:not(.closing-label) {
-    font-size: 13px;
-    line-height: 2;
-    color: var(--background);
+    max-width: 450px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.8;
+
+    color: var(--white);
+
+    text-align: justify;
+    text-align-last: center;
 }
 
 .closing h3 {
-    font-size: 32px;
+    font-family: 'Brittany Signature', 'Allura', cursive;
+    font-weight: 400;
+
+    font-size: 42px;
     color: var(--white);
+
     margin-top: 35px;
 }
 
@@ -1058,8 +1420,28 @@ button:hover {
         padding: 40px 20px;
     }
 
+    .greeting-label {
+        font-size: 12px;
+        letter-spacing: 4px;
+        margin-bottom: 22px;
+    }
+
     .greeting h1 {
-        font-size: clamp(38px, 10vw, 55px);
+        font-size: clamp(52px, 13vw, 75px);
+        margin-bottom: clamp(50px, 9vh, 70px);
+    }
+
+    .greeting-recipient {
+        font-size: 14px;
+    }
+
+    .greeting-description {
+        max-width: 330px;
+        font-size: 16px;
+    }
+
+    .greeting-button {
+        margin-top: 32px;
     }
 
     /* OPENING */
@@ -1068,24 +1450,59 @@ button:hover {
         padding: 40px 20px;
     }
 
-    .opening h1 {
-        font-size: clamp(32px, 8vw, 45px);
+    .opening-content {
+        gap: 24px;
     }
 
+    .opening-arabic {
+        font-size: clamp(23px, 6vw, 30px);
+        line-height: 2;
+        margin-bottom: 14px;
+    }
+
+    .opening-translation {
+        max-width: 420px;
+        font-size: 16px;
+        line-height: 2;
+    }
+
+    .opening-reference {
+        font-size: 9px;
+        margin-top: 12px;
+    }
+
+    .opening-quote-text {
+        font-size: clamp(20px, 5vw, 25px);
+        line-height: 1.6;
+    }
+
+    .opening-author {
+        font-size: 9px;
+        margin-top: 15px;
+    }
+
+    /* ORNAMEN OPENING */
+
     .opening-ornament {
-        width: clamp(75px, 18vw, 110px);
+        width: clamp(300px, 72vw, 440px);
         max-width: none;
-        opacity: 0.75;
+        opacity: 0.30;
     }
 
     .opening-ornament-left {
-        left: 0;
-        bottom: 10px;
+        left: 18px;
+        bottom: 18px;
     }
 
     .opening-ornament-right {
-        right: 0;
-        top: 10px;
+        right: 18px;
+        top: 18px;
+    }
+
+    /* INVITATION */
+
+    .invitation-description {
+        font-size: 16px;
     }
 
     /* COUPLE */
@@ -1093,6 +1510,16 @@ button:hover {
     .couple-content {
         flex-direction: column;
         gap: 25px;
+    }
+
+    .couple-person {
+        max-width: 360px;
+        width: 100%;
+    }
+
+    .couple-person h3 {
+        font-size: clamp(16px, 4.5vw, 30px);
+        white-space: nowrap;
     }
 
     .couple-photo {
@@ -1104,6 +1531,10 @@ button:hover {
         font-size: 30px;
     }
 
+    .couple-person p {
+        font-size: 9px;
+    }
+
     /* JOURNEY */
 
     .journey h2 {
@@ -1112,6 +1543,18 @@ button:hover {
 
     .journey-item {
         min-height: 280px;
+    }
+
+    .journey-item p {
+        font-size: 16px;
+    }
+
+    .journey-quote {
+        font-size: 19px;
+    }
+
+    .journey-hint {
+        font-size: 8px;
     }
 
     /* COUNTDOWN */
@@ -1190,16 +1633,48 @@ button:hover {
         padding: 55px 18px;
     }
 
-    .opening h1 {
-        font-size: clamp(30px, 9vw, 38px);
+    .opening-content {
+        gap: 20px;
+    }
+
+    .opening-arabic {
+        font-size: 23px;
+    }
+
+    .opening-translation {
+        font-size: 14px;
+    }
+
+    .opening-quote-text {
+        font-size: 20px;
     }
 
     .opening-ornament {
-        width: 75px;
+        width: 300px;
     }
 
     .greeting-label {
         letter-spacing: 3px;
+    }
+
+    .greeting h1 {
+        font-size: 52px;
+    }
+
+    .greeting-description {
+        font-size: 15px;
+    }
+
+    /* NAMA MEMPELAI DI HP KECIL */
+
+    .couple-person {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .couple-person h3 {
+        font-size: clamp(15px, 4.2vw, 17px);
+        white-space: nowrap;
     }
 
     .countdown-container {
@@ -1221,6 +1696,10 @@ button:hover {
     .journey-item {
         min-height: 260px;
         padding: 35px 22px;
+    }
+
+    .journey-item p {
+        font-size: 15px;
     }
 
     .maps-container {
@@ -1252,6 +1731,37 @@ button:hover {
     .greeting {
         padding-top: 30px;
         padding-bottom: 30px;
+    }
+
+    .opening-content {
+        gap: 18px;
+    }
+
+    .opening-arabic {
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .opening-translation {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .opening-quote-text {
+        font-size: 21px;
+        line-height: 1.4;
+    }
+
+    .opening-author {
+        margin-top: 10px;
+    }
+
+    .greeting h1 {
+        margin-bottom: 35px;
+    }
+
+    .greeting-button {
+        margin-top: 20px;
     }
 
     .couple h2,
