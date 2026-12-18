@@ -1,0 +1,886 @@
+
+/* =========================================
+   1. GLOBAL STYLE
+========================================= */
+
+:root {
+    --background: #e5d7c4;
+    --background-light: #cfbb99;
+
+    --brown: #354024;
+    --brown-light: #889063;
+
+    --text: #4c3d19;
+    --gold: #889063;
+    --border: #cfbb99;
+
+    --white: #f7f2e9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+section {
+    position: relative;
+    width: 100%;
+    padding: 100px 25px;
+    text-align: center;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: normal;
+    color: var(--brown);
+}
+
+
+/* =========================================
+   2. OPENING COVER
+========================================= */
+.opening-ornament {
+    position: absolute;
+    width: 500px;
+    height: auto;
+    opacity: 0.85;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.opening-ornament-left {
+    left: 10px;
+    bottom: 10px;
+}
+
+.opening-ornament-right {
+    right: 10px;
+    top: 10px;
+}
+.opening {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 25px;
+
+    outline: 1px solid var(--border);
+    outline-offset: -18px;
+}
+
+.opening-label {
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+    color: var(--brown-light);
+}
+
+.opening h1 {
+    font-size: clamp(42px, 8vw, 65px);
+    letter-spacing: 2px;
+    color: var(--brown);
+}
+
+.opening-line {
+    width: 60px;
+    height: 1px;
+    background-color: var(--brown-light);
+    margin-top: 20px;
+}
+
+.opening-date {
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin-top: 25px;
+    color: var(--text);
+}
+
+.opening-description {
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.opening-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 13px 35px;
+
+    border: 1px solid var(--brown);
+    background: transparent;
+
+    color: var(--brown);
+    text-decoration: none;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    transition: 0.3s ease;
+}
+
+.opening-button:hover {
+    background-color: var(--brown);
+    color: var(--white);
+}
+
+
+/* =========================================
+   3. WEDDING INVITATION
+========================================= */
+
+.invitation {
+    min-height: 75vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.invitation-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    color: var(--brown-light);
+}
+
+.invitation h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.invitation p:not(.invitation-label) {
+    max-width: 450px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+/* =========================================
+   4. BRIDE & GROOM
+========================================= */
+
+.couple {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.couple-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: var(--brown-light);
+}
+
+.couple h2 {
+    font-size: 48px;
+    margin-bottom: 55px;
+}
+
+.couple-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 55px;
+}
+
+.couple-person {
+    max-width: 260px;
+}
+
+.couple-person h3 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.couple-person p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.couple-separator {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    color: var(--brown-light);
+}
+
+
+/* =========================================
+   5. OUR JOURNEY
+========================================= */
+
+.journey {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background-color: var(--background-light);
+}
+
+.journey-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: var(--brown);
+}
+
+.journey h2 {
+    font-size: 48px;
+    margin-bottom: 55px;
+}
+
+.journey-content {
+    max-width: 650px;
+    width: 100%;
+}
+
+.journey-item {
+    margin-bottom: 45px;
+}
+
+.journey-item:last-child {
+    margin-bottom: 0;
+}
+
+.journey-item h3 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.journey-item p {
+    max-width: 450px;
+    margin: auto;
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+/* =========================================
+   6. WEDDING GALLERY
+========================================= */
+
+.gallery {
+    min-height: 90vh;
+}
+
+.gallery-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: var(--brown-light);
+}
+
+.gallery h2 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.gallery-description {
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 45px;
+}
+
+.gallery-grid {
+    max-width: 1000px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    background-color: var(--background-light);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   7. COUNTDOWN
+========================================= */
+
+.countdown {
+    background-color: var(--brown);
+    color: var(--white);
+
+    min-height: 55vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.countdown-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--background) !important;
+    margin-bottom: 25px;
+}
+
+.countdown h2 {
+    font-size: 45px;
+    color: var(--white);
+    margin-bottom: 45px;
+}
+
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 55px;
+}
+
+.countdown-item span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    color: var(--white);
+}
+
+.countdown-item p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--background);
+}
+
+
+/* =========================================
+   8. WEDDING EVENT
+========================================= */
+
+.event {
+    min-height: 85vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.event-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: var(--brown-light);
+}
+
+.event h2 {
+    font-size: 48px;
+    margin-bottom: 55px;
+}
+
+.event-content {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+}
+
+.event-item {
+    max-width: 300px;
+    line-height: 2;
+}
+
+.event-item h3 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.event-item p {
+    font-size: 13px;
+}
+
+
+/* =========================================
+   9. GOOGLE MAPS
+========================================= */
+
+.maps {
+    background-color: var(--background-light);
+}
+
+.maps-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: var(--brown);
+}
+
+.maps h2 {
+    font-size: 48px;
+    margin-bottom: 35px;
+}
+
+.maps-container {
+    max-width: 850px;
+    height: 350px;
+    margin: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: var(--background);
+    color: var(--brown-light);
+}
+
+.maps-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 30px;
+
+    border: 1px solid var(--brown);
+
+    color: var(--brown);
+    text-decoration: none;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    transition: 0.3s ease;
+}
+
+.maps-button:hover {
+    background-color: var(--brown);
+    color: var(--white);
+}
+
+
+/* =========================================
+   10. RSVP
+========================================= */
+
+.rsvp {
+    min-height: 75vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.rsvp-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: var(--brown-light);
+}
+
+.rsvp h2 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.rsvp > p:not(.rsvp-label) {
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+#rsvp-form,
+#wishes-form {
+    width: 100%;
+    max-width: 450px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 15px;
+
+    background: transparent;
+    border: 1px solid var(--border);
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    color: var(--brown);
+    outline: none;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--brown-light);
+}
+
+button {
+    padding: 14px 25px;
+
+    background-color: var(--brown);
+    border: 1px solid var(--brown);
+
+    color: var(--white);
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--brown-light);
+    border-color: var(--brown-light);
+}
+
+
+/* =========================================
+   11. WEDDING WISHES
+========================================= */
+
+.wishes {
+    background-color: var(--background-light);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.wishes-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: var(--brown);
+}
+
+.wishes h2 {
+    font-size: 48px;
+    margin-bottom: 35px;
+}
+
+.wishes-list {
+    max-width: 650px;
+    width: 100%;
+    margin-top: 35px;
+}
+
+
+/* =========================================
+   12. WEDDING GIFT
+========================================= */
+
+.gift {
+    min-height: 75vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.gift-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: var(--brown-light);
+}
+
+.gift h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.gift > p:not(.gift-label) {
+    max-width: 450px;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+.gift-content {
+    padding: 35px;
+    border: 1px solid var(--border);
+    max-width: 350px;
+    width: 100%;
+}
+
+.gift-content h3 {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.gift-content p {
+    font-size: 12px;
+    line-height: 2;
+}
+
+
+/* =========================================
+   13. WEDDING CAMERA INTRODUCTION
+========================================= */
+
+.camera {
+    background-color: var(--background-light);
+    min-height: 60vh;
+}
+
+.camera-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: var(--brown);
+}
+
+.camera h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.camera-description {
+    font-size: 13px;
+    line-height: 2;
+    margin: 15px auto 35px;
+    max-width: 400px;
+}
+
+/* OPEN WEDDING CAMERA BUTTON */
+
+.camera-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 14px 32px;
+    margin-top: 5px;
+
+    background-color: var(--brown);
+    color: var(--white);
+
+    border: 1px solid var(--brown);
+    border-radius: 30px;
+
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+
+    transition: all 0.3s ease;
+}
+
+.camera-button:hover {
+    background-color: var(--brown-light);
+    border-color: var(--brown-light);
+    transform: translateY(-2px);
+}
+
+
+
+/* =========================================
+   14. BACKGROUND MUSIC BUTTON
+========================================= */
+
+.music-button {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1000;
+
+    border-radius: 30px;
+    padding: 12px 20px;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   15. CLOSING
+========================================= */
+
+.closing {
+    min-height: 75vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background-color: var(--brown);
+    color: var(--white);
+}
+
+.closing-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--background) !important;
+    margin-bottom: 25px;
+}
+
+.closing h2 {
+    font-size: 55px;
+    color: var(--white);
+    margin-bottom: 20px;
+}
+
+.closing p:not(.closing-label) {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--background);
+}
+
+.closing h3 {
+    font-size: 32px;
+    color: var(--white);
+    margin-top: 35px;
+}
+
+
+/* =========================================
+   16. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    section {
+        padding: 80px 22px;
+    }
+
+    .opening h1 {
+        font-size: 45px;
+    }
+
+    .invitation h2,
+    .couple h2,
+    .journey h2,
+    .gallery h2,
+    .event h2,
+    .maps h2,
+    .rsvp h2,
+    .wishes h2,
+    .gift h2,
+    .camera h2 {
+        font-size: 38px;
+    }
+
+    .couple-content {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .couple-separator {
+        font-size: 30px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .countdown h2 {
+        font-size: 35px;
+    }
+
+    .countdown-container {
+        gap: 22px;
+        flex-wrap: wrap;
+    }
+
+    .countdown-item span {
+        font-size: 38px;
+    }
+
+    .event-content {
+        flex-direction: column;
+        gap: 45px;
+    }
+
+    .maps-container {
+        height: 250px;
+    }
+
+    .closing h2 {
+        font-size: 42px;
+    }
+
+    .music-button {
+        right: 15px;
+        bottom: 15px;
+    }
+        /* ORNAMEN PEMBUKA */
+    .opening-ornament {
+        width: 160px;
+        opacity: 0.75;
+    }
+
+    .opening-ornament-left {
+        left: -15px;
+        bottom: 10px;
+    }
+
+    .opening-ornament-right {
+        right: -15px;
+        top: 10px;
+    }
+}
+
+
+@media (max-width: 400px) {
+
+    .opening h1 {
+        font-size: 38px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .countdown-container {
+        gap: 20px;
+    }
+
+    .countdown-item {
+        min-width: 90px;
+    }
+
+    .countdown-item span {
+        font-size: 34px;
+    }
+
+}
