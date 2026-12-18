@@ -1,10 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#354024">
 
     <title>Pernikahan Gerry & Amalia</title>
 
@@ -20,18 +21,63 @@
 
 <body>
 
-    <!-- 1. HALAMAN PEMBUKA -->
+    <!-- =====================================
+         1. HALAMAN SAMBUTAN
+    ====================================== -->
+
+    <section class="greeting" id="greeting">
+
+        <div class="greeting-background"></div>
+        <div class="greeting-overlay"></div>
+
+        <div class="greeting-content">
+
+            <p class="greeting-label">THE WEDDING OF</p>
+
+            <h1>Amalia & Gerry</h1>
+
+            <div class="greeting-line"></div>
+
+            <p class="greeting-recipient">
+                Kepada Yth:
+            </p>
+
+            <h2 id="guest-name">Tamu Undangan</h2>
+
+            <p class="greeting-description">
+                Tanpa mengurangi rasa hormat,
+                kami mengundang Anda untuk hadir
+                di hari istimewa kami.
+            </p>
+
+            <a href="#home" class="greeting-button">
+                Buka Undangan
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         2. HALAMAN PEMBUKA
+    ====================================== -->
+
     <section class="opening" id="home">
-        <!-- ORNAMEN BUDAYA -->
-        <img src="images/ornamen-kiri.png" 
-             alt="" 
-             class="opening-ornament opening-ornament-left">
 
-        <img src="images/ornamen-kanan.png" 
-             alt="" 
-             class="opening-ornament opening-ornament-right">
+        <img
+            src="images/ornamen-kiri.png"
+            alt=""
+            class="opening-ornament opening-ornament-left"
+        >
 
-        <p class="opening-label">PERNIKAHAN</p>
+        <img
+            src="images/ornamen-kanan.png"
+            alt=""
+            class="opening-ornament opening-ornament-right"
+        >
+
+        <p class="opening-label">THE WEDDING OF</p>
 
         <h1>Gerry & Amalia</h1>
 
@@ -44,14 +90,13 @@
             untuk hadir dan merayakan hari istimewa kami.
         </p>
 
-        <a href="#invitation" class="opening-button">
-            Buka Undangan
-        </a>
-
     </section>
 
 
-    <!-- 2. UNDANGAN PERNIKAHAN -->
+    <!-- =====================================
+         3. UNDANGAN PERNIKAHAN
+    ====================================== -->
+
     <section class="invitation" id="invitation">
 
         <p class="invitation-label">
@@ -69,25 +114,60 @@
     </section>
 
 
-    <!-- 3. MEMPELAI -->
+    <!-- =====================================
+         4. KEDUA MEMPELAI
+    ====================================== -->
+
     <section class="couple" id="couple">
 
         <p class="couple-label">KEDUA MEMPELAI</p>
 
-        <h2>Mempelai</h2>
+        <h2>Dengan Memohon Ridha Allah SWT</h2>
+
+        <p class="couple-introduction">
+            Dengan segala kerendahan hati,
+            izinkan kami memperkenalkan kedua mempelai
+            yang akan memulai perjalanan baru bersama.
+        </p>
 
         <div class="couple-content">
 
+            <!-- MEMPELAI WANITA -->
+
             <div class="couple-person">
-                <h3>Gerry Aria Rotama, S.Kom.</h3>
-                <p>Putra dari Bapak ... dan Ibu ...</p>
+
+                <div class="couple-photo">
+                    <img
+                        src="images/1.jpg"
+                        alt="Foto Amalia Luthfi Krisdanti"
+                    >
+                </div>
+
+                <h3>Amalia Luthfi Krisdanti, S.M.</h3>
+
+                <p>Putri dari Bapak ... dan Ibu ...</p>
+
             </div>
+
 
             <div class="couple-separator">&</div>
 
+
+            <!-- MEMPELAI PRIA -->
+
             <div class="couple-person">
-                <h3>Amalia Luthfi Krisdanti, S.M.</h3>
-                <p>Putri dari Bapak ... dan Ibu ...</p>
+
+                <div class="couple-photo">
+                    <img
+                        src="images/1.jpg"
+                        alt="Foto Gerry Aria Rotama"
+                    >
+                </div>
+
+                <h3>Gerry Aria Rotama, S.Kom.</h3>
+
+                <p>Putra dari Bapak ... dan Ibu ...</p>
+
             </div>
 
         </div>
@@ -95,7 +175,10 @@
     </section>
 
 
-    <!-- 4. PERJALANAN KISAH KAMI -->
+    <!-- =====================================
+         5. PERJALANAN KISAH KAMI
+    ====================================== -->
+
     <section class="journey" id="journey">
 
         <p class="journey-label">KISAH KAMI</p>
@@ -105,69 +188,37 @@
         <div class="journey-content">
 
             <div class="journey-item">
+
                 <h3>Awal Pertemuan</h3>
+
                 <p>
                     Setiap kisah cinta memiliki awalnya sendiri.
                     Di sinilah perjalanan kami dimulai.
                 </p>
+
             </div>
 
+
             <div class="journey-item">
+
                 <h3>Tumbuh Bersama</h3>
+
                 <p>
                     Melalui setiap momen, kami belajar,
                     bertumbuh, dan membangun kenangan indah bersama.
                 </p>
+
             </div>
 
+
             <div class="journey-item">
+
                 <h3>Menuju Selamanya</h3>
+
                 <p>
                     Kini, kami siap membuka lembaran baru
                     dan memulai perjalanan hidup bersama.
                 </p>
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- 5. GALERI FOTO -->
-    <section class="gallery" id="gallery">
-
-        <p class="gallery-label">MOMEN KAMI</p>
-
-        <h2>Momen Kami</h2>
-
-        <p class="gallery-description">
-            Kumpulan momen indah yang akan selalu kami kenang.
-        </p>
-
-        <div class="gallery-slider">
-
-            <div class="gallery-track">
-
-                <div class="gallery-item">
-                    <img
-                        src="https://placehold.co/600x800?text=Photo+1"
-                        alt="Foto Prewedding 1"
-                    >
-                </div>
-
-                <div class="gallery-item">
-                    <img
-                        src="https://placehold.co/600x800?text=Photo+2"
-                        alt="Foto Prewedding 2"
-                    >
-                </div>
-
-                <div class="gallery-item">
-                    <img
-                        src="https://placehold.co/600x800?text=Photo+3"
-                        alt="Foto Prewedding 3"
-                    >
-                </div>
 
             </div>
 
@@ -176,7 +227,10 @@
     </section>
 
 
-    <!-- 6. HITUNG MUNDUR -->
+    <!-- =====================================
+         6. HITUNG MUNDUR
+    ====================================== -->
+
     <section class="countdown" id="countdown">
 
         <p class="countdown-label">SIMPAN TANGGALNYA</p>
@@ -210,7 +264,10 @@
     </section>
 
 
-    <!-- 7. ACARA PERNIKAHAN -->
+    <!-- =====================================
+         7. ACARA PERNIKAHAN
+    ====================================== -->
+
     <section class="event" id="event">
 
         <p class="event-label">KEHADIRAN ANDA KAMI NANTIKAN</p>
@@ -219,20 +276,122 @@
 
         <div class="event-content">
 
+            <!-- AKAD NIKAH -->
+
             <div class="event-item">
+
                 <h3>Akad Nikah</h3>
+
                 <p>Hari, Tanggal</p>
+
                 <p>00:00 WIB</p>
+
                 <p>Nama Tempat</p>
+
                 <p>Alamat Lengkap</p>
+
             </div>
+
+
+            <!-- RESEPSI -->
 
             <div class="event-item">
+
                 <h3>Resepsi Pernikahan</h3>
+
                 <p>Hari, Tanggal</p>
+
                 <p>00:00 WIB</p>
+
                 <p>Nama Tempat</p>
+
                 <p>Alamat Lengkap</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOKASI PERNIKAHAN -->
+
+        <div class="event-maps">
+
+            <p class="maps-label">TEMUKAN LOKASI KAMI</p>
+
+            <h3>Lokasi Pernikahan</h3>
+
+            <a
+                href="https://www.google.com/maps/place/Mediterranea+Restaurant+by+Kamil/@-7.8268938,110.366628,3361m/data=!3m1!1e3!4m6!3m5!1s0x2e7a57bd1a830c51:0x917adbfd1657973b!8m2!3d-7.818465!4d110.3645308!16s%2Fg%2F11hc_2l3kv?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+                class="maps-button"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Lihat Lokasi
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         8. MOMEN KAMI
+    ====================================== -->
+
+    <section class="gallery" id="gallery">
+
+        <p class="gallery-label">MOMEN KAMI</p>
+
+        <h2>Momen Kami</h2>
+
+        <p class="gallery-description">
+            Kumpulan momen indah yang akan selalu kami kenang.
+        </p>
+
+        <div class="gallery-slider">
+
+            <div class="gallery-track">
+
+                <div class="gallery-item">
+                    <img src="images/1.jpg" alt="Momen Kami 1">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/1.jpg" alt="Momen Kami 2">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/1.jpg" alt="Momen Kami 3">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/1.jpg" alt="Momen Kami 4">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/1.jpg" alt="Momen Kami 5">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/1.jpg" alt="Momen Kami 6">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/1.jpg" alt="Momen Kami 7">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/1.jpg" alt="Momen Kami 8">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/1.jpg" alt="Momen Kami 9">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/1.jpg" alt="Momen Kami 10">
+                </div>
+
             </div>
 
         </div>
@@ -240,25 +399,10 @@
     </section>
 
 
-    <!-- 8. PETA LOKASI -->
-    <section class="maps" id="maps">
+    <!-- =====================================
+         9. KONFIRMASI KEHADIRAN
+    ====================================== -->
 
-        <p class="maps-label">TEMUKAN LOKASI KAMI</p>
-
-        <h2>Lokasi Pernikahan</h2>
-
-        <div class="maps-container">
-            <p>Peta Google Maps</p>
-        </div>
-
-        <a href="#" class="maps-button" target="_blank">
-            Buka Google Maps
-        </a>
-
-    </section>
-
-
-    <!-- 9. KONFIRMASI KEHADIRAN -->
     <section class="rsvp" id="rsvp">
 
         <p class="rsvp-label">KONFIRMASI KEHADIRAN</p>
@@ -288,19 +432,28 @@
             >
 
             <select name="attendance" required>
+
                 <option value="">Pilih Konfirmasi</option>
+
                 <option value="Hadir">Hadir</option>
+
                 <option value="Tidak Hadir">Tidak Hadir</option>
+
             </select>
 
-            <button type="submit">Kirim Konfirmasi</button>
+            <button type="submit">
+                Kirim Konfirmasi
+            </button>
 
         </form>
 
     </section>
 
 
-    <!-- 10. UCAPAN DAN DOA -->
+    <!-- =====================================
+         10. UCAPAN DAN DOA
+    ====================================== -->
+
     <section class="wishes" id="wishes">
 
         <p class="wishes-label">KIRIMKAN DOA DAN UCAPAN</p>
@@ -322,7 +475,9 @@
                 required
             ></textarea>
 
-            <button type="submit">Kirim Ucapan</button>
+            <button type="submit">
+                Kirim Ucapan
+            </button>
 
         </form>
 
@@ -333,7 +488,10 @@
     </section>
 
 
-    <!-- 11. HADIAH PERNIKAHAN -->
+    <!-- =====================================
+         11. HADIAH PERNIKAHAN
+    ====================================== -->
+
     <section class="gift" id="gift">
 
         <p class="gift-label">TANDA KASIH</p>
@@ -350,7 +508,9 @@
             <h3>Transfer Bank</h3>
 
             <p>Nama Bank</p>
+
             <p>Nomor Rekening</p>
+
             <p>Atas Nama</p>
 
             <button type="button">
@@ -362,7 +522,10 @@
     </section>
 
 
-    <!-- 12. KAMERA PERNIKAHAN -->
+    <!-- =====================================
+         12. KAMERA PERNIKAHAN
+    ====================================== -->
+
     <section class="camera" id="camera">
 
         <p class="camera-label">ABADIKAN MOMEN</p>
@@ -382,21 +545,10 @@
     </section>
 
 
-    <!-- 13. MUSIK LATAR -->
-    <audio id="background-music" autoplay loop>
-    <source src="music/wedding-song.mp3" type="audio/mpeg">
-    </audio>
+    <!-- =====================================
+         13. PENUTUP
+    ====================================== -->
 
-    <button
-        type="button"
-        id="music-toggle"
-        class="music-button"
-    >
-        Putar Musik
-    </button>
-
-
-    <!-- 14. PENUTUP -->
     <section class="closing" id="closing">
 
         <p class="closing-label">TERIMA KASIH</p>
@@ -413,8 +565,34 @@
     </section>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- =====================================
+         MUSIK LATAR
+    ====================================== -->
+
+    <audio id="background-music" autoplay loop>
+
+        <source
+            src="music/wedding-song.mp3"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+    <button
+        type="button"
+        id="music-toggle"
+        class="music-button"
+    >
+        Putar Musik
+    </button>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
     <script src="script.js"></script>
 
 </body>
+
 </html>
